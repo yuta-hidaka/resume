@@ -86,10 +86,12 @@ always ok — is covered there.
 
 Résumé/CV content is duplicated across several files (site data + downloadable docs). See
 **[AGENT.md](AGENT.md)** for the exact list of files to keep in sync and the post-update
-checklist. Changing résumé content triggers the **Generate PDFs** GitHub Action, which
-re-renders `public/pdf/*.pdf`; `/ask`-only changes are excluded from that workflow.
+checklist. After changing résumé content, run `bun run build` and
+`bun run generate:pdf` locally to update `public/pdf/*.pdf`, then compare the
+PDFs with their previews. `/ask`-only changes do not require PDF regeneration.
 
 ## Deployment
 
-Push to `main` → Netlify builds and deploys (Node pinned to 24). The **Generate PDFs**
-workflow regenerates and commits the résumé PDFs when résumé content changes.
+Push to `main` → Netlify builds and deploys (Node pinned to 24). The optional
+**Generate PDFs** workflow is manual only; use it only with explicit approval
+for that GitHub Actions run. Routine updates use local PDF generation.
